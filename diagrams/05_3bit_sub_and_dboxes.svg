@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 325" width="760" height="325" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="760" height="325" fill="#ffffff" rx="10"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a56db"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">3-Bit Block Substitution (Forouzan Fig. 5.3) &amp; Three D-Box Types</text>
+  <text x="380" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a56db">3-Bit Substitution Component (8! = 40,320 permutation tables; Key = ceil(log₂ 40320) = 16 bits)</text>
+  <rect x="25" y="62" width="100" height="52" rx="8" fill="#f5f0e8" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="75.0" y="87.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">3-bit Input</text>
+  <text x="75.0" y="103.0" text-anchor="middle" font-size="10.5" fill="#475569">e.g. 101 (5)</text>
+  <line x1="125" y1="88" x2="165" y2="88" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="167" y="58" width="128" height="60" rx="8" fill="#eff4ff" stroke="#1a56db" stroke-width="1.6"/>
+  <text x="231.0" y="87.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a56db">3×8 Decoder</text>
+  <text x="231.0" y="103.0" text-anchor="middle" font-size="10.5" fill="#475569">00100000 (1 hot)</text>
+  <line x1="295" y1="88" x2="335" y2="88" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="337" y="58" width="146" height="60" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="410.0" y="87.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed">8×8 Permutation</text>
+  <text x="410.0" y="103.0" text-anchor="middle" font-size="10.5" fill="#475569">Key selects 1 of 8!</text>
+  <line x1="483" y1="88" x2="523" y2="88" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="525" y="58" width="118" height="60" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="584.0" y="87.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#059669">8×3 Encoder</text>
+  <text x="584.0" y="103.0" text-anchor="middle" font-size="10.5" fill="#475569">1-hot → 3 bits</text>
+  <line x1="643" y1="88" x2="670" y2="88" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="672" y="62" width="68" height="52" rx="8" fill="#f5f0e8" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="706.0" y="87.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">3-bit C</text>
+  <text x="706.0" y="103.0" text-anchor="middle" font-size="10.5" fill="#475569">Output</text>
+  <line x1="25" y1="142" x2="735" y2="142" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+  <rect x="20" y="156" width="224" height="150" rx="8" fill="#eff4ff" stroke="#1a56db" stroke-width="1.4"/>
+  <text x="132" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a56db">1. Straight D-Box (n → n)</text>
+  <rect x="72" y="186" width="96" height="90" rx="5" fill="#ffffff" stroke="#1a56db"/>
+  <text x="132" y="294" text-anchor="middle" font-size="10" font-weight="700" fill="#1a56db">Invertible (n! tables)</text>
+  <rect x="270" y="156" width="224" height="150" rx="8" fill="#f5f0e8" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="382" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">2. Compression (n → m, m&lt;n)</text>
+  <rect x="326" y="186" width="96" height="90" rx="5" fill="#ffffff" stroke="#0f172a"/>
+  <text x="382" y="294" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">Not Invertible (e.g. 32→24)</text>
+  <rect x="520" y="156" width="224" height="150" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="632" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">3. Expansion (n → m, m&gt;n)</text>
+  <rect x="580" y="186" width="96" height="90" rx="5" fill="#ffffff" stroke="#059669"/>
+  <text x="632" y="294" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">Not Invertible (e.g. 32→48)</text>
+  <text x="48" y="204" text-anchor="end" font-size="10" font-weight="700" fill="#0f172a">1</text>
+  <line x1="52" y1="200" x2="72" y2="200" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="168" y1="200" x2="188" y2="200" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="193" y="204" font-size="10" font-weight="700" fill="#0f172a">3</text>
+  <text x="48" y="224" text-anchor="end" font-size="10" font-weight="700" fill="#0f172a">2</text>
+  <line x1="52" y1="220" x2="72" y2="220" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="168" y1="220" x2="188" y2="220" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="193" y="224" font-size="10" font-weight="700" fill="#0f172a">1</text>
+  <text x="48" y="244" text-anchor="end" font-size="10" font-weight="700" fill="#0f172a">3</text>
+  <line x1="52" y1="240" x2="72" y2="240" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="168" y1="240" x2="188" y2="240" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="193" y="244" font-size="10" font-weight="700" fill="#0f172a">4</text>
+  <text x="48" y="264" text-anchor="end" font-size="10" font-weight="700" fill="#0f172a">4</text>
+  <line x1="52" y1="260" x2="72" y2="260" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="168" y1="260" x2="188" y2="260" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="193" y="264" font-size="10" font-weight="700" fill="#0f172a">2</text>
+  <line x1="72" y1="200" x2="168" y2="220" stroke="#1a56db" stroke-width="1.5"/>
+  <line x1="72" y1="220" x2="168" y2="260" stroke="#1a56db" stroke-width="1.5"/>
+  <line x1="72" y1="240" x2="168" y2="200" stroke="#1a56db" stroke-width="1.5"/>
+  <line x1="72" y1="260" x2="168" y2="240" stroke="#1a56db" stroke-width="1.5"/>
+  <text x="302" y="202" text-anchor="end" font-size="9.5" font-weight="700" fill="#0f172a">1</text>
+  <line x1="306" y1="198" x2="326" y2="198" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="302" y="218" text-anchor="end" font-size="9.5" font-weight="700" fill="#b91c1c">2</text>
+  <line x1="306" y1="214" x2="326" y2="214" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="338" y="218" font-size="9.5" font-weight="700" fill="#b91c1c">✗</text>
+  <text x="302" y="234" text-anchor="end" font-size="9.5" font-weight="700" fill="#0f172a">3</text>
+  <line x1="306" y1="230" x2="326" y2="230" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="302" y="250" text-anchor="end" font-size="9.5" font-weight="700" fill="#b91c1c">4</text>
+  <line x1="306" y1="246" x2="326" y2="246" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="338" y="250" font-size="9.5" font-weight="700" fill="#b91c1c">✗</text>
+  <text x="302" y="266" text-anchor="end" font-size="9.5" font-weight="700" fill="#0f172a">5</text>
+  <line x1="306" y1="262" x2="326" y2="262" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="422" y1="208" x2="442" y2="208" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="447" y="212" font-size="10" font-weight="700" fill="#0f172a">1</text>
+  <line x1="422" y1="232" x2="442" y2="232" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="447" y="236" font-size="10" font-weight="700" fill="#0f172a">2</text>
+  <line x1="422" y1="256" x2="442" y2="256" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="447" y="260" font-size="10" font-weight="700" fill="#0f172a">3</text>
+  <line x1="326" y1="198" x2="422" y2="232" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="326" y1="230" x2="422" y2="208" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="326" y1="262" x2="422" y2="256" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="556" y="212" text-anchor="end" font-size="10" font-weight="700" fill="#0f172a">1</text>
+  <line x1="560" y1="208" x2="580" y2="208" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="556" y="236" text-anchor="end" font-size="10" font-weight="700" fill="#0f172a">2</text>
+  <line x1="560" y1="232" x2="580" y2="232" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="556" y="260" text-anchor="end" font-size="10" font-weight="700" fill="#0f172a">3</text>
+  <line x1="560" y1="256" x2="580" y2="256" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="676" y1="198" x2="696" y2="198" stroke="#059669" stroke-width="1.4"/>
+  <text x="701" y="202" font-size="9.5" font-weight="700" fill="#059669">1</text>
+  <line x1="676" y1="214" x2="696" y2="214" stroke="#059669" stroke-width="1.4"/>
+  <text x="701" y="218" font-size="9.5" font-weight="700" fill="#059669">2</text>
+  <line x1="676" y1="230" x2="696" y2="230" stroke="#059669" stroke-width="1.4"/>
+  <text x="701" y="234" font-size="9.5" font-weight="700" fill="#059669">3</text>
+  <line x1="676" y1="246" x2="696" y2="246" stroke="#059669" stroke-width="1.4"/>
+  <text x="701" y="250" font-size="9.5" font-weight="700" fill="#059669">4</text>
+  <line x1="676" y1="262" x2="696" y2="262" stroke="#059669" stroke-width="1.4"/>
+  <text x="701" y="266" font-size="9.5" font-weight="700" fill="#059669">5</text>
+  <line x1="580" y1="208" x2="676" y2="198" stroke="#059669" stroke-width="1.5"/>
+  <line x1="580" y1="208" x2="676" y2="230" stroke="#059669" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <line x1="580" y1="232" x2="676" y2="214" stroke="#059669" stroke-width="1.5"/>
+  <line x1="580" y1="256" x2="676" y2="246" stroke="#059669" stroke-width="1.5"/>
+  <line x1="580" y1="256" x2="676" y2="262" stroke="#059669" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+</svg>

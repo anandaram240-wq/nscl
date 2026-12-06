@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 235" width="740" height="235" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="740" height="235" fill="#ffffff" rx="10"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a56db"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <text x="370" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">General Idea of Symmetric-Key Cipher (Shared Secret Key K)</text>
+  <rect x="20" y="58" width="110" height="52" rx="8" fill="#f5f0e8" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="75.0" y="83.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Alice</text>
+  <text x="75.0" y="99.0" text-anchor="middle" font-size="10.5" fill="#475569">Plaintext P</text>
+  <line x1="130" y1="84" x2="168" y2="84" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="170" y="52" width="136" height="64" rx="8" fill="#eff4ff" stroke="#1a56db" stroke-width="1.6"/>
+  <text x="238.0" y="83.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a56db">Encryption E</text>
+  <text x="238.0" y="99.0" text-anchor="middle" font-size="10.5" fill="#475569">C = E_K(P)</text>
+  <line x1="306" y1="84" x2="432" y2="84" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="369" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">Ciphertext C</text>
+  <text x="369" y="102" text-anchor="middle" font-size="10.5" fill="#475569">Insecure Channel</text>
+  <rect x="434" y="52" width="136" height="64" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="502.0" y="83.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#059669">Decryption D</text>
+  <text x="502.0" y="99.0" text-anchor="middle" font-size="10.5" fill="#475569">P = D_K(C)</text>
+  <line x1="570" y1="84" x2="608" y2="84" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="610" y="58" width="110" height="52" rx="8" fill="#f5f0e8" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="665.0" y="83.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Bob</text>
+  <text x="665.0" y="99.0" text-anchor="middle" font-size="10.5" fill="#475569">Plaintext P</text>
+  <rect x="245" y="160" width="250" height="54" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="370.0" y="186.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed">Shared Secret Key K</text>
+  <text x="370.0" y="202.0" text-anchor="middle" font-size="10.5" fill="#475569">Same K shared via secure channel</text>
+  <path d="M 245 187 L 238 187 L 238 118" fill="none" stroke="#7c3aed" stroke-width="1.7" marker-end="url(#arr-p)"/>
+  <path d="M 495 187 L 502 187 L 502 118" fill="none" stroke="#7c3aed" stroke-width="1.7" marker-end="url(#arr-p)"/>
+
+</svg>

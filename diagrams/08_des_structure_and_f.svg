@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" width="780" height="340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="780" height="340" fill="#ffffff" rx="10"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a56db"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <text x="390" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">DES General Structure (64-bit Block, 16 Rounds) &amp; Function F(Rᵢ₋₁, Kᵢ)</text>
+  <rect x="20" y="48" width="92" height="54" rx="8" fill="#f5f0e8" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="66.0" y="74.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Plaintext</text>
+  <text x="66.0" y="90.0" text-anchor="middle" font-size="10.5" fill="#475569">64 bits</text>
+  <line x1="112" y1="75" x2="136" y2="75" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="138" y="48" width="86" height="54" rx="8" fill="#eff4ff" stroke="#1a56db" stroke-width="1.6"/>
+  <text x="181.0" y="74.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a56db">IP Table</text>
+  <text x="181.0" y="90.0" text-anchor="middle" font-size="10.5" fill="#475569">64 → L₀,R₀</text>
+  <line x1="224" y1="75" x2="250" y2="75" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="252" y="42" width="166" height="66" rx="8" fill="#eff4ff" stroke="#1a56db" stroke-width="1.6"/>
+  <text x="335.0" y="74.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a56db">16 Feistel Rounds</text>
+  <text x="335.0" y="90.0" text-anchor="middle" font-size="10.5" fill="#475569">K₁..K₁₆ (48 bits each)</text>
+  <line x1="418" y1="75" x2="444" y2="75" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="446" y="48" width="88" height="54" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="490.0" y="74.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">32b Swap</text>
+  <text x="490.0" y="90.0" text-anchor="middle" font-size="10.5" fill="#475569">R₁₆ | L₁₆</text>
+  <line x1="534" y1="75" x2="558" y2="75" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="560" y="48" width="86" height="54" rx="8" fill="#eff4ff" stroke="#1a56db" stroke-width="1.6"/>
+  <text x="603.0" y="74.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a56db">FP (IP⁻¹)</text>
+  <text x="603.0" y="90.0" text-anchor="middle" font-size="10.5" fill="#475569">64 bits</text>
+  <line x1="646" y1="75" x2="670" y2="75" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="672" y="48" width="88" height="54" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="716.0" y="74.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#059669">Ciphertext</text>
+  <text x="716.0" y="90.0" text-anchor="middle" font-size="10.5" fill="#475569">64 bits</text>
+  <rect x="220" y="126" width="230" height="42" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="335.0" y="146.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">Key Generator (56-bit key)</text>
+  <text x="335.0" y="162.0" text-anchor="middle" font-size="10.5" fill="#475569">Produces K₁..K₁₆ (48b each)</text>
+  <line x1="335" y1="126" x2="335" y2="108" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-p)"/>
+  <line x1="20" y1="184" x2="760" y2="184" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+  <text x="390" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="#059669">Inside DES Round Function F(Rᵢ₋₁, Kᵢ) — 4 Sections (Dec 2019 · Jan 2020 · Sep 2022)</text>
+  <rect x="20" y="224" width="88" height="54" rx="8" fill="#f5f0e8" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="64.0" y="250.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Rᵢ₋₁</text>
+  <text x="64.0" y="266.0" text-anchor="middle" font-size="10.5" fill="#475569">32 bits</text>
+  <line x1="108" y1="251" x2="136" y2="251" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="138" y="220" width="134" height="62" rx="8" fill="#eff4ff" stroke="#1a56db" stroke-width="1.6"/>
+  <text x="205.0" y="250.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a56db">1. Expansion D-Box</text>
+  <text x="205.0" y="266.0" text-anchor="middle" font-size="10.5" fill="#475569">32 → 48 bits</text>
+  <line x1="272" y1="251" x2="300" y2="251" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="302" y="220" width="106" height="62" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="355.0" y="250.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">2. XOR (Whitener)</text>
+  <text x="355.0" y="266.0" text-anchor="middle" font-size="10.5" fill="#475569">⊕ Kᵢ (48 bits)</text>
+  <line x1="408" y1="251" x2="436" y2="251" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="438" y="220" width="152" height="62" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="514.0" y="250.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">3. Eight S-Boxes</text>
+  <text x="514.0" y="266.0" text-anchor="middle" font-size="10.5" fill="#475569">8 × (6 → 4b = 32b)</text>
+  <line x1="590" y1="251" x2="618" y2="251" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="620" y="220" width="140" height="62" rx="8" fill="#f5f0e8" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="690.0" y="250.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">4. Straight P-Box</text>
+  <text x="690.0" y="266.0" text-anchor="middle" font-size="10.5" fill="#475569">32-bit F output</text>
+  <text x="390" y="314" text-anchor="middle" font-size="11" fill="#475569">S-Box Rule: Outer 2 bits (b₁b₆) = Row (0..3) · Middle 4 bits (b₂b₃b₄b₅) = Col (0..15) · e.g. S1(100011) → R3 C1 = 12 (1100₂)</text>
+
+</svg>

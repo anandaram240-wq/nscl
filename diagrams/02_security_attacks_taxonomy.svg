@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" width="780" height="320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="780" height="320" fill="#ffffff" rx="10"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a56db"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <text x="390" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Classification of Attacks: Non-Cryptanalytic (Passive/Active) &amp; Cryptanalysis</text>
+  <rect x="30" y="46" width="330" height="46" rx="8" fill="#eff4ff" stroke="#1a56db" stroke-width="1.6"/>
+  <text x="195.0" y="68.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a56db">Passive Attacks (Monitors Only)</text>
+  <text x="195.0" y="84.0" text-anchor="middle" font-size="10.5" fill="#475569">Hard to detect · Prevent via Encryption</text>
+  <rect x="420" y="46" width="330" height="46" rx="8" fill="#fff1f0" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="585.0" y="68.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">Active Attacks (Alters / Disrupts)</text>
+  <text x="585.0" y="84.0" text-anchor="middle" font-size="10.5" fill="#475569">Easier to detect · Hard to prevent</text>
+  <rect x="30" y="100" width="330" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="46" y="124" font-size="11.5" font-weight="700" fill="#0f172a">• Snooping (Release of contents)</text>
+  <text x="46" y="146" font-size="11.5" font-weight="700" fill="#0f172a">• Traffic Analysis (Pattern / length study)</text>
+  <rect x="420" y="100" width="330" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="436" y="124" font-size="11.5" font-weight="700" fill="#0f172a">• Modification · Masquerade · Replay</text>
+  <text x="436" y="146" font-size="11.5" font-weight="700" fill="#0f172a">• Repudiation · Denial of Service (DoS)</text>
+  <line x1="30" y1="180" x2="750" y2="180" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+  <text x="390" y="202" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Four Cryptanalysis Attacks (Feb/Mar 2023 Q1c — Least to Most Attacker Power)</text>
+  <rect x="30" y="214" width="165" height="86" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+  <text x="112.5" y="256.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">1. Ciphertext-Only</text>
+  <text x="112.5" y="272.0" text-anchor="middle" font-size="10.5" fill="#475569">Eve knows ONLY C</text>
+  <rect x="215" y="214" width="165" height="86" rx="8" fill="#eff4ff" stroke="#1a56db" stroke-width="1.6"/>
+  <text x="297.5" y="256.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a56db">2. Known-Plaintext</text>
+  <text x="297.5" y="272.0" text-anchor="middle" font-size="10.5" fill="#475569">Eve holds past (P, C)</text>
+  <rect x="400" y="214" width="165" height="86" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="482.5" y="256.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">3. Chosen-Plaintext</text>
+  <text x="482.5" y="272.0" text-anchor="middle" font-size="10.5" fill="#475569">Eve chooses P → gets C</text>
+  <rect x="585" y="214" width="165" height="86" rx="8" fill="#fff1f0" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="667.5" y="256.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">4. Chosen-Ciphertext</text>
+  <text x="667.5" y="272.0" text-anchor="middle" font-size="10.5" fill="#475569">Eve chooses C → gets P</text>
+  <line x1="195" y1="257" x2="215" y2="257" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="380" y1="257" x2="400" y2="257" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="565" y1="257" x2="585" y2="257" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+</svg>

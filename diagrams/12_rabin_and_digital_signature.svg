@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 315" width="780" height="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="780" height="315" fill="#ffffff" rx="10"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a56db"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <text x="390" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Rabin Cryptosystem (Feb 2023 Q6a) &amp; Digital Signature Working (Optional Reference)</text>
+  <rect x="20" y="44" width="96" height="52" rx="8" fill="#f5f0e8" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="68.0" y="69.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Alice</text>
+  <text x="68.0" y="85.0" text-anchor="middle" font-size="10.5" fill="#475569">Plaintext P</text>
+  <line x1="116" y1="70" x2="146" y2="70" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="148" y="40" width="152" height="60" rx="8" fill="#eff4ff" stroke="#1a56db" stroke-width="1.6"/>
+  <text x="224.0" y="69.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a56db">Rabin Encrypt</text>
+  <text x="224.0" y="85.0" text-anchor="middle" font-size="10.5" fill="#475569">C = P² mod n</text>
+  <line x1="300" y1="70" x2="366" y2="70" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="333" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">C</text>
+  <rect x="368" y="40" width="186" height="60" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="461.0" y="69.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#059669">Rabin Decrypt (CRT)</text>
+  <text x="461.0" y="85.0" text-anchor="middle" font-size="10.5" fill="#475569">4 roots P₁..P₄ mod n</text>
+  <line x1="554" y1="70" x2="584" y2="70" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="586" y="44" width="174" height="52" rx="8" fill="#f5f0e8" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="673.0" y="69.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Bob Picks Valid P</text>
+  <text x="673.0" y="85.0" text-anchor="middle" font-size="10.5" fill="#475569">via padding / redundancy</text>
+  <rect x="148" y="118" width="406" height="46" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="351.0" y="140.0" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">Key Gen: Primes p, q ≡ 3 (mod 4) → Public n = p·q | Private (p, q)</text>
+  <text x="351.0" y="156.0" text-anchor="middle" font-size="10.5" fill="#475569">Roots: a = ±C^((p+1)/4) mod p, b = ±C^((q+1)/4) mod q</text>
+  <line x1="224" y1="118" x2="224" y2="100" stroke="#1a56db" stroke-width="1.5" marker-end="url(#arr-b)"/>
+  <line x1="461" y1="118" x2="461" y2="100" stroke="#059669" stroke-width="1.5" marker-end="url(#arr-g)"/>
+  <line x1="20" y1="184" x2="760" y2="184" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+  <text x="390" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">IT Act Digital Signature Flow (Draw ONLY If Question Asks How Digital Signature Works)</text>
+  <rect x="20" y="224" width="96" height="52" rx="8" fill="#f5f0e8" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="68.0" y="249.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Message M</text>
+  <text x="68.0" y="265.0" text-anchor="middle" font-size="10.5" fill="#475569">Originator</text>
+  <line x1="116" y1="250" x2="140" y2="250" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="142" y="224" width="108" height="52" rx="8" fill="#eff4ff" stroke="#1a56db" stroke-width="1.6"/>
+  <text x="196.0" y="249.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a56db">Hash Function</text>
+  <text x="196.0" y="265.0" text-anchor="middle" font-size="10.5" fill="#475569">Digest H₁</text>
+  <line x1="250" y1="250" x2="274" y2="250" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="276" y="224" width="134" height="52" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="343.0" y="249.0" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">Sign (Sender Priv)</text>
+  <text x="343.0" y="265.0" text-anchor="middle" font-size="10.5" fill="#475569">Signed Digest</text>
+  <line x1="410" y1="250" x2="434" y2="250" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="436" y="224" width="152" height="52" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="512.0" y="249.0" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">Verify (Sender Pub)</text>
+  <text x="512.0" y="265.0" text-anchor="middle" font-size="10.5" fill="#475569">Recover H₁ &amp; Hash H₂</text>
+  <line x1="588" y1="250" x2="612" y2="250" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="614" y="224" width="146" height="52" rx="8" fill="#f5f0e8" stroke="#059669" stroke-width="1.6"/>
+  <text x="687.0" y="249.0" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">Compare H₁ == H₂?</text>
+  <text x="687.0" y="265.0" text-anchor="middle" font-size="10.5" fill="#475569">Valid &amp; Unaltered ✓</text>
+
+</svg>

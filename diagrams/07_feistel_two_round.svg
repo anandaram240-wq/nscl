@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" width="780" height="320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="780" height="320" fill="#ffffff" rx="10"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a56db"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <text x="390" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Two-Round Feistel Cipher Final Design (Dec 2018 · Dec 2019 · Feb 2022)</text>
+  <rect x="38" y="46" width="114" height="34" rx="8" fill="#f5f0e8" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="95.0" y="67.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">L₀ (n/2 bits)</text>
+  <rect x="204" y="46" width="114" height="34" rx="8" fill="#f5f0e8" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="261.0" y="67.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">R₀ (n/2 bits)</text>
+  <line x1="95" y1="80" x2="95" y2="100" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <circle cx="95" cy="114" r="13" fill="#eff4ff" stroke="#1a56db" stroke-width="1.6"/>
+  <text x="95" y="119" text-anchor="middle" font-size="15" font-weight="700" fill="#1a56db">⊕</text>
+  <rect x="138" y="97" width="82" height="34" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="179.0" y="118.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">f(R₀, K₁)</text>
+  <line x1="261" y1="80" x2="261" y2="114" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="261" y1="114" x2="222" y2="114" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="138" y1="114" x2="110" y2="114" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="95" y1="127" x2="261" y2="164" stroke="#1a56db" stroke-width="1.6" marker-end="url(#arr-b)"/>
+  <line x1="261" y1="114" x2="95" y2="164" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="178" y="154" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Swapper</text>
+  <rect x="38" y="166" width="114" height="32" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="95.0" y="186.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">L₁ = R₀</text>
+  <rect x="204" y="166" width="114" height="32" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="261.0" y="186.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">R₁ = L₀ ⊕ f(R₀,K₁)</text>
+  <line x1="95" y1="198" x2="95" y2="216" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <circle cx="95" cy="230" r="13" fill="#eff4ff" stroke="#1a56db" stroke-width="1.6"/>
+  <text x="95" y="235" text-anchor="middle" font-size="15" font-weight="700" fill="#1a56db">⊕</text>
+  <rect x="138" y="213" width="82" height="34" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="179.0" y="234.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">f(R₁, K₂)</text>
+  <line x1="261" y1="198" x2="261" y2="230" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="261" y1="230" x2="222" y2="230" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="138" y1="230" x2="110" y2="230" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="95" y1="243" x2="95" y2="270" stroke="#059669" stroke-width="1.7" marker-end="url(#arr-g)"/>
+  <line x1="261" y1="230" x2="261" y2="270" stroke="#059669" stroke-width="1.7" marker-end="url(#arr-g)"/>
+  <text x="178" y="264" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">NO Final Swap!</text>
+  <rect x="30" y="272" width="132" height="36" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="96.0" y="294.0" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">L₂ = L₁ ⊕ f(R₁,K₂)</text>
+  <rect x="194" y="272" width="132" height="36" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="260.0" y="294.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">R₂ = R₁</text>
+  <rect x="356" y="46" width="400" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="374" y="72" font-size="12.5" font-weight="700" fill="#0f172a">Two Product Cipher Classes (23CS702):</text>
+  <text x="374" y="94" font-size="11.5" fill="#2c2c2e">1. Feistel (DES): f() need NOT be invertible; half block/round.</text>
+  <text x="374" y="114" font-size="11.5" fill="#2c2c2e">2. Non-Feistel (AES): All components invertible; full block/round.</text>
+  <line x1="374" y1="130" x2="736" y2="130" stroke="#cbd5e1"/>
+  <text x="374" y="152" font-size="12" font-weight="700" fill="#1a56db">Algebraic Proof of Decryption (Exact Same Circuit):</text>
+  <text x="372" y="174" font-size="10.2" font-family="monospace" fill="#0f172a">• R2 Dec (K₂): L₂⊕f(R₂,K₂) = L₁⊕f₂⊕f₂ = L₁ = R₀</text>
+  <text x="372" y="194" font-size="10.2" font-family="monospace" fill="#0f172a">• Middle Swap → (R₁, L₁) = (L₀⊕f(R₀,K₁), R₀)</text>
+  <text x="372" y="214" font-size="10.2" font-family="monospace" fill="#0f172a">• R1 Dec (K₁): R₁⊕f(R₀,K₁) = L₀⊕f₁⊕f₁ = L₀ ✓</text>
+  <line x1="374" y1="230" x2="736" y2="230" stroke="#cbd5e1"/>
+  <text x="374" y="252" font-size="11.5" font-weight="700" fill="#059669">Forouzan Fig. 5.19 Convention Bridge:</text>
+  <text x="374" y="272" font-size="10.5" fill="#475569">Textbook Fig. 5.19 swaps after R2 and adds a first swap</text>
+  <text x="374" y="290" font-size="10.5" fill="#475569">at decryption; DES omits R2 swap so enc/dec align identically.</text>
+
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 345" width="780" height="345" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="780" height="345" fill="#ffffff" rx="10"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a56db"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <text x="390" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">AES General Encryption Structure, Key Expansion g(w) &amp; 4×4 State Matrix</text>
+  <rect x="24" y="46" width="360" height="38" rx="8" fill="#f5f0e8" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="204.0" y="64.0" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">128-bit Plaintext Block</text>
+  <text x="204.0" y="80.0" text-anchor="middle" font-size="10.5" fill="#475569">AES-128 (Nr=10) | AES-192 (Nr=12) | AES-256 (Nr=14)</text>
+  <line x1="204" y1="84" x2="204" y2="100" stroke="#0f172a" stroke-width="1.7" marker-end="url(#arr)"/>
+  <rect x="24" y="102" width="360" height="38" rx="8" fill="#eff4ff" stroke="#1a56db" stroke-width="1.6"/>
+  <text x="204.0" y="125.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1a56db">Pre-Round: AddRoundKey (State ⊕ K₀)</text>
+  <line x1="204" y1="140" x2="204" y2="156" stroke="#0f172a" stroke-width="1.7" marker-end="url(#arr)"/>
+  <rect x="24" y="158" width="360" height="58" rx="8" fill="#eff4ff" stroke="#1a56db" stroke-width="1.5"/>
+  <text x="204" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a56db">Rounds i = 1 to Nr − 1 (All 4 Transformations):</text>
+  <text x="204" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">SubBytes → ShiftRows → MixColumns → AddRoundKey(Kᵢ)</text>
+  <line x1="204" y1="216" x2="204" y2="232" stroke="#0f172a" stroke-width="1.7" marker-end="url(#arr)"/>
+  <rect x="24" y="234" width="360" height="46" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="204" y="253" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">Final Round Nr (NO MixColumns):</text>
+  <text x="204" y="270" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">SubBytes → ShiftRows → AddRoundKey(K_Nr)</text>
+  <line x1="204" y1="280" x2="204" y2="296" stroke="#059669" stroke-width="1.7" marker-end="url(#arr-g)"/>
+  <rect x="90" y="298" width="228" height="34" rx="8" fill="#f5f0e8" stroke="#059669" stroke-width="1.6"/>
+  <text x="204.0" y="319.0" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">128-bit Ciphertext Block</text>
+  <rect x="445" y="46" width="310" height="96" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="600.0" y="93.0" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">Key Expansion (Nr+1 Round Keys)</text>
+  <text x="600.0" y="109.0" text-anchor="middle" font-size="10.5" fill="#475569">g(w): RotWord → SubWord → ⊕ Rcon[round]</text>
+  <text x="600" y="130" text-anchor="middle" font-size="10" fill="#475569">AES-128: 44 words w[0..43] = 11 keys (K₀..K₁₀)</text>
+  <path d="M 445 78 L 415 78 L 415 121 L 386 121" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-p)"/>
+  <line x1="445" y1="187" x2="386" y2="187" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-p)" opacity="0"/>
+  <path d="M 445 108 L 424 108 L 424 187 L 386 187" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-p)"/>
+  <path d="M 445 130 L 434 130 L 434 257 L 386 257" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-p)"/>
+  <text x="404" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c3aed">K₀</text>
+  <text x="404" y="182" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c3aed">Kᵢ</text>
+  <text x="406" y="252" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c3aed">K_Nr</text>
+  <text x="610" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a56db">State S (Fill Column-by-Column)</text>
+  <rect x="514" y="182" width="48" height="30" fill="#eff4ff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="538" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">A</text>
+  <rect x="562" y="182" width="48" height="30" fill="#eff4ff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="586" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">S</text>
+  <rect x="610" y="182" width="48" height="30" fill="#eff4ff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="634" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">M</text>
+  <rect x="658" y="182" width="48" height="30" fill="#eff4ff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="682" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">I</text>
+  <rect x="514" y="212" width="48" height="30" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="538" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">E</text>
+  <rect x="562" y="212" width="48" height="30" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="586" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">E</text>
+  <rect x="610" y="212" width="48" height="30" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="634" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">A</text>
+  <rect x="658" y="212" width="48" height="30" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="682" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">X</text>
+  <rect x="514" y="242" width="48" height="30" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="538" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">S</text>
+  <rect x="562" y="242" width="48" height="30" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="586" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">S</text>
+  <rect x="610" y="242" width="48" height="30" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="634" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">T</text>
+  <rect x="658" y="242" width="48" height="30" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="682" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Z</text>
+  <rect x="514" y="272" width="48" height="30" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="538" y="292" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">U</text>
+  <rect x="562" y="272" width="48" height="30" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="586" y="292" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">A</text>
+  <rect x="610" y="272" width="48" height="30" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="634" y="292" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">R</text>
+  <rect x="658" y="272" width="48" height="30" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="682" y="292" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Z</text>
+  <text x="610" y="322" text-anchor="middle" font-size="10.5" fill="#475569">ShiftRows: R0=0, R1=1, R2=2, R3=3 bytes left</text>
+
+</svg>
