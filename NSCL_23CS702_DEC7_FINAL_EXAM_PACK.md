@@ -39,52 +39,57 @@
 
 ## 2. Top Priority Theory Questions (`A. MUST PREPARE FIRST` + `B. PREPARE NEXT`)
 
-### MODULE 1 (`23CS702`: Goals, Attacks, Services/Mechanisms, Techniques, Math, Substitution)
+### MODULE 1 (`23CS702` & `M1 FINAL.pdf` Classroom Notes: Goals, Attacks, Services/Mechanisms, Techniques, Math, Substitution)
 
-#### **M1-A1. Discuss the taxonomy of security goals with suitable examples.** *(6/9 papers · 5–8M · `Dec19 Q1a`, `Jan21 Q1a`, `Feb22 Q1a`, `Sep22 Q1b`, `Feb25 Q1a`)*
+#### **M1-A1. Define Cybersecurity and discuss the taxonomy of security goals with suitable examples.** *(6/9 papers · 5–8M · `Dec19 Q1a`, `Jan21 Q1a`, `Feb22 Q1a`, `Sep22 Q1b`, `Feb25 Q1a`)*
 *(Diagram: [01_cia_security_goals.svg](diagrams/01_cia_security_goals.svg) — draw if "taxonomy" / "neat diagram" asked)*
-1. **Confidentiality (Privacy):** Secret data must only be read by authorized entities (storage and transit). *Example:* Encrypting a student's bank PIN/password before sending over Wi-Fi. *Threatened by:* Snooping, Traffic Analysis.
-2. **Integrity:** Data can only be modified by authorized entities through authorized mechanisms. *Example:* A checksum/MAC detects if an attacker alters a ₹1,000 transfer into ₹10,000 in transit. *Threatened by:* Modification, Masquerading, Replaying, Repudiation.
-3. **Availability:** Systems and information must stay accessible and responsive to authorized users when needed. *Example:* Redundant bank servers staying online during high traffic. *Threatened by:* Denial of Service (DoS).
+- **Cybersecurity (`M1 FINAL.pdf` Slides 2–5):** Protecting computers, networks, and data from attacks or unauthorized access across **3 components:** *(1) Information Security* (protects data from theft/change/deletion), *(2) Network Security* (protects LAN/Wi-Fi via firewalls), *(3) Internet Security* (aim of course: protects data sent and stored online).
+1. **Confidentiality (Privacy):** Keeps information private so only authorized users can read it (storage & transit). *Examples (`M1 Notes`):* Only a doctor can see your medical record; encrypted banking passwords. *Threatened by:* Snooping, Traffic Analysis.
+2. **Integrity:** Keeps information accurate and unchanged except by authorized mechanisms. *Examples:* Bank balance cannot be tampered with by hackers (`M1 Notes`); checksum/MAC catches altered transfers. *Threatened by:* Modification, Masquerading, Replaying, Repudiation.
+3. **Availability:** Systems and information are ready and accessible whenever authorized users need them. *Example:* Online website works reliably anytime (`M1 Notes`). *Threatened by:* Denial of Service (DoS).
 
 #### **M1-A2. Explain categories of attacks (Non-Cryptanalytic vs Cryptanalytic; Passive vs Active).** *(9/9 papers · 4–12M · `Dec18 Q1a`, `Dec19 Q1b`, `Jan20 Q1a`, `Jan21 Q1b`, `Feb22 Q1b`, `Feb23 Q1a/c`, `Dec23 Q1a`, `Feb25 Q1a`)*
 *(Diagram: [02_security_attacks_taxonomy.svg](diagrams/02_security_attacks_taxonomy.svg) — explicitly asked in `Feb22 Q1b` & `Feb23 Q1c`)*
-- **PART (a) — Passive vs Active Attacks Comparison:**
+- **PART (a) — Passive vs Active Attacks Comparison (*Memory Rule: `Passive → Watch/Read` | `Active → Change/Interfere`*):**
 
 | Feature | Passive Attack | Active Attack |
 |---|---|---|
-| **Goal** | Read or monitor messages without altering data | Modify, delay, fabricate, replay, or block data |
-| **Detection** | Very difficult (sender/receiver unaware) | Easier to detect (creates errors/outages) |
+| **Goal** | Watch or read messages without changing data | Modify, delay, fake identity, replay, deny, or block data |
+| **Detection** | Usually hard to detect (communication continues) | Usually easier to detect (creates errors/outages) |
 | **Prevention** | Prevented via **Encryption** | Hard to prevent; focus on detection & recovery |
 | **Goal Hit** | Confidentiality | Integrity & Availability |
 | **Examples** | **Snooping**, **Traffic Analysis** | **Modification**, **Masquerading**, **Replaying**, **Repudiation**, **DoS** |
 
-- **PART (b) — Attacks Mapped to Security Goals:**
-  - *Confidentiality:* **Snooping** (unauthorized reading), **Traffic Analysis** (deducing patterns from message frequency/size).
-  - *Integrity:* **Modification** (changing data), **Masquerading/Spoofing** (impersonating an authorized user), **Replaying** (resending captured valid packets), **Repudiation** (sender denies sending or receiver denies receiving).
-  - *Availability:* **Denial of Service (DoS)** (flooding/crashing service).
-- **PART (c) — Four Cryptanalysis Attacks (`Feb23 Q1c`, Least → Most Power):**
-  1. **Ciphertext-Only (COA):** Eve has only ciphertext $C$.
-  2. **Known-Plaintext (KPA):** Eve holds past $(P, C)$ pairs.
-  3. **Chosen-Plaintext (CPA):** Eve picks $P$ and obtains $C$.
-  4. **Chosen-Ciphertext (CCA):** Eve picks $C$ and obtains decrypted $P$.
+- **PART (b) — Attacks Mapped to Security Goals (`M1 FINAL.pdf` Slides 14–20):**
+  - *Confidentiality:* **Snooping** (Darth secretly reads Bob → Alice message without altering it), **Traffic Analysis** (watches who sends/receives, timing, frequency, and message size).
+  - *Integrity:* **Modification** (attacker alters data in transit), **Masquerading/Spoofing** (pretending to be a real user/fake bank site), **Replaying** (capturing a valid message and re-sending it later), **Repudiation** (Bob sends/receives a message and later denies it).
+  - *Availability:* **Denial of Service (DoS)** (flooding a website/server so it slows or crashes).
+- **PART (c) — Four Cryptanalysis Attacks (`Feb23 Q1c` & `M1 Notes` Slides 59–65, Least → Most Power):**
+  1. **Ciphertext-Only (COA):** Attacker has only ciphertext $C$; studies patterns/frequency to guess plaintext/key.
+  2. **Known-Plaintext (KPA):** Attacker holds matching past $(P, C)$ pairs; compares both to deduce rule/key.
+  3. **Chosen-Plaintext (CPA):** Attacker picks $P$ and sees resulting $C$ (`black-box encryption oracle`).
+  4. **Chosen-Ciphertext (CCA):** Attacker picks $C$ and sees decrypted $P$ (`black-box decryption oracle`).
 
 #### **M1-A3. List and explain ITU-T X.800 security services, security mechanisms, and implementation techniques.** *(6/9 papers · 3–10M · `Dec18 Q1b`, `Dec19 Q1c`, `Jan20 Q1b`, `Jan21 Q1c`, `Feb22 Q1c`, `Sep22 Q2c`)*
-- **Two Implementation Techniques (`23CS702` M1 / `Dec19 Q1c`):** (1) **Cryptography** (scrambles message content into unreadable ciphertext), (2) **Steganography** (hides the *existence* of the secret inside innocent cover media, e.g. LSB pixel bits or first-letter text null cipher — *confirmed In-Syllabus under "Techniques", Forouzan §1.4; `Dec23 Q1c`*).
-- **Five X.800 Security Services:**
-  1. **Data Confidentiality:** Protects against unauthorized disclosure (connection, connectionless, selective-field, traffic-flow).
-  2. **Data Integrity:** Ensures data arrives unaltered without insertion, deletion, or replay.
-  3. **Authentication:** Proves identity of communicating entity (**Peer Entity**) or source of data (**Data Origin**).
-  4. **Non-Repudiation:** Prevents sender or receiver from denying transmission (`proof of origin` / `proof of delivery`).
-  5. **Access Control:** Prevents unauthorized use of resources.
-- **Eight X.800 Security Mechanisms:** (1) **Encipherment** (encryption), (2) **Data Integrity** (hash/MAC check value), (3) **Digital Signature**, (4) **Authentication Exchange** (handshake challenge-response), (5) **Traffic Padding** (dummy bits defeat traffic analysis), (6) **Routing Control** (secure paths), (7) **Notarization** (trusted 3rd-party timestamp/audit), (8) **Access Control** (passwords, ACLs).
+- **Two Implementation Techniques (`23CS702` M1 & `M1 FINAL.pdf` Slides 26–28):**
+  - **Cryptography ("secret writing"):** Scrambles plaintext content into unreadable ciphertext.
+  - **Steganography ("covered writing"):** Hides the *existence* of the message inside normal cover media (e.g., hidden bits inside an image or first-letter text cipher — `Dec23 Q1c`).
+- **Five X.800 Security Services (`M1 Notes` Slide 23):**
+  1. **Authentication:** Checks who you are (**Peer Entity** / **Data Origin**; *Ex: Password login*).
+  2. **Access Control:** Stops unauthorized users from using resources (*Ex: Only staff can open office files*).
+  3. **Data Confidentiality:** Hides sensitive data from others (connection, connectionless, selective-field, traffic-flow; *Ex: Encrypted email*).
+  4. **Data Integrity:** Ensures data arrives unchanged without insertion, deletion, or replay (*Ex: Checksum detects tampering*).
+  5. **Non-Repudiation:** Prevents sender or receiver from denying transmission (`proof of origin / delivery`; *Ex: Digital signature on email*).
+- **Eight X.800 Security Mechanisms (`M1 Notes` Slides 24–25):** (1) **Encipherment** (encrypts data), (2) **Data Integrity** (checksum/hash/MAC), (3) **Digital Signature** (proves sender & integrity), (4) **Authentication Exchange** (password + OTP verification), (5) **Traffic Padding** (dummy data hides message size/pattern), (6) **Routing Control** (safe network routes), (7) **Notarization** (trusted 3rd-party confirmation), (8) **Access Control** (allows authorized, blocks unauthorized).
 
-#### **M1-B1. With a neat diagram, explain the general idea behind Symmetric-Key Cipher.** *(2/9 · 6–10M · `Jan20 Q2a`, `Feb22 Q2b`)*
+#### **M1-B1. Explain Symmetric-Key Ciphers, Kerckhoff's Principle, and Substitution Categories (`M1 FINAL.pdf`).** *(2/9 · 6–10M · `Jan20 Q2a`, `Feb22 Q2b`)*
 *(Diagram: [03_symmetric_cipher_general.svg](diagrams/03_symmetric_cipher_general.svg))*
-- Uses **one single shared secret key $K$** for both encryption and decryption, exchanged beforehand over a secure channel:
-  1. Sender (Alice) computes $C = E_K(P)$ and transmits ciphertext $C$ over an insecure channel.
-  2. Receiver (Bob) computes $P = D_K(C)$ using the **same** secret key $K$ ($D_K$ is the inverse of $E_K$).
-- *Kerckhoff's Principle:* Security relies strictly on keeping key $K$ secret, not hiding the algorithm.
+- **Basic Terms (`Slide 54`):** **Encipher** ($P \to C$), **Decipher** ($C \to P$), **Cryptography** (making codes), **Cryptanalysis** (breaking codes to recover key/message), **Cryptology** (both combined).
+- **Symmetric Model:** Uses **one single shared secret key $K$** exchanged beforehand over a secure channel: Alice computes $C = E_K(P)$ over an insecure channel; Bob computes $P = D_K(C)$.
+- **Kerckhoff's Principle (`Slide 56`):** Everyone may know the encryption algorithm; **security must depend strictly on keeping the secret key hidden**.
+- **Substitution Cipher Categories (`Slide 69` — Full `M1 FINAL.pdf` List):**
+  - *Monoalphabetic (1 fixed mapping):* **Additive / Caesar** ($C=(P+k)\bmod 26$), **Multiplicative** ($C=(P\cdot k)\bmod 26$), **Affine** ($C=(P\cdot k_1 + k_2)\bmod 26$), **General Monoalphabetic** ($26!$ keys, broken by letter-frequency analysis).
+  - *Polyalphabetic (multiple mappings by position/key):* **Autokey** (key $= k_0 \Vert P$), **Playfair** ($5\times 5$ digraphs, `I/J` shared), **Vigenère** (repeating keyword), **Hill** (matrix $C = K\cdot P \bmod 26$), **One-Time Pad (OTP)** (random key as long as plaintext, used once), **Rotor Cipher** (rotating wheel changes mapping per letter), and **Enigma Cipher** (`8` parts: Keyboard → Plugboard → Fast/Middle/Slow Rotors → Reflector → Rotors → Plugboard → Lampboard).
 
 ---
 
@@ -243,7 +248,7 @@
 ---
 
 ## 3. Module-Wise Backup Questions (`C. BACKUP ONLY IF TIME REMAINS`)
-- **M1 Backup:** Integer Arithmetic (`−255 mod 11 = 9`), Steganography (`Dec23 Q1c`: Text first-letter null cipher + Image LSB bit substitution), Vigenère cipher (`Jan21 Q2b`).
+- **M1 Backup:** Integer Arithmetic (`−255 mod 11 = 9`, shortcut $A\bmod B = A - B\lfloor A/B\rfloor$), Steganography (`Dec23 Q1c`: Text first-letter null cipher + Image LSB bit substitution), **M1 Notes Extras:** Affine (`C=(P·k₁+k₂) mod 26`), Autokey (`DWORL`), Vigenère (`Jan21 Q2b`), Hill `2×2` (`attack`) & `3×3` (`safe messages`), OTP (`ABC+DFA=DGC`), Rotor & Enigma (`8` parts).
 - **M2 Backup:** Trial-Error `n=64, 10 1s` (`2⁶⁴` vs `C(64,10)` — `Jan20/Feb23`), Padding `800b mod 64 = 32` (`Feb22`), Block vs Stream cipher table (`Dec18/Feb22` — *Supporting*), AES vs DES comparison (`Dec18 Q4b`).
 - **M3 Backup:** AES-128 Key Expansion recurrence (`w_i = SubWord(RotWord(w_{i-1})) ⊕ Rcon ⊕ w_{i-4}`) & GATE 2017 `{35, 221}` warning.
 - **M4 Backup:** Major Section 2 Definitions (`Computer, Data, Electronic Record, Originator, Addressee, Subscriber, CA, CCA, Intermediary`).
@@ -327,8 +332,8 @@
 ---
 
 ## 7. Important Formulas & IT Act Section Map
-- **Mod Arithmetic:** $a = q\cdot n + r$ ($0 \le r < n$); Ext. Euclid $s\cdot a + t\cdot b = \gcd(a,b)$; inverse exists iff $\gcd=1$.
-- **Classical:** Add $C=(P+k)\bmod 26$; Mult $C=(P\cdot k)\bmod 26$ ($7^{-1}=15$); Hill $C = K\cdot P \bmod 26$; Transposition inverse $[31452]^{-1}=[25134]$.
+- **Mod Arithmetic & Euclid:** $a = q\cdot n + r$ ($0 \le r < n$); $A \bmod B = A - B\cdot \lfloor A/B \rfloor$; Ext. Euclid $s\cdot a + t\cdot b = \gcd(a,b)$ *(or M1 Notes 7-col Inverse `Q | A | B | R | T₁ | T₂ | T`: $T = T_1 - T_2 Q$, stop at $B=0 \Rightarrow B^{-1}\bmod A = T_1 \bmod A$)*.
+- **Classical:** Add $C=(P+k)\bmod 26$; Mult $C=(P\cdot k)\bmod 26$ ($7^{-1}=15$); **Affine** $C=(P\cdot k_1+k_2)\bmod 26, \; P=((C-k_2)\cdot k_1^{-1})\bmod 26$; **Autokey / Vigenère / OTP** $C_i=(P_i+K_i)\bmod 26$; Hill $C = K\cdot P \bmod 26$ (`K⁻¹ = D⁻¹·adj(K) mod 26`); Transposition inverse $[31452]^{-1}=[25134]$.
 - **DES & AES:** Feistel $L_i=R_{i-1}, R_i=L_{i-1}\oplus F(R_{i-1},K_i)$; Shifts = **1 bit in R1, 2, 9, 16**, else 2 bits; 2-DES MitM $= 2^{57}$; `GF(2^8)`: $02\cdot x = (x\ll 1)\oplus (\text{0x1B if MSB}=1)$, $03\cdot x = (02\cdot x)\oplus x$.
 - **Asymmetric:**
   - **RSA:** $n=pq$, $\phi(n)=(p-1)(q-1)$, $ed \equiv 1 \pmod{\phi}$, $C = M^e \bmod n$, $M = C^d \bmod n$.

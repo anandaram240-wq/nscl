@@ -4,13 +4,17 @@ All intermediate and final values below were independently verified in Python.
 
 ---
 
-## 1. Negative Integer Division Rule (`Mathematics of Cryptography.pptx` Slides 7–13)
+## 1. Negative Integer Division & Mod Shortcut (`Mathematics of Cryptography.pptx` + `M1 FINAL.pdf`)
 - **Rule:** In modular arithmetic, $a = q \cdot n + r$ requires **$0 \le r < n$**.
 - **Worked Case (`-255 mod 11`):**
   1. Calculator gives $-255 = (-23) \times 11 + (-2)$ (invalid negative remainder $-2$).
   2. Decrement quotient by 1 and add $n = 11$ to remainder:
      $$q = -23 - 1 = -24, \quad r = -2 + 11 = 9$$
   3. Verify: $(-24) \times 11 + 9 = -264 + 9 = -255 \checkmark$, so **$-255 \bmod 11 = 9$**.
+- **Calculator Floor Shortcut (`M1 FINAL.pdf` Slides 125 & 138):**
+  $$A \bmod B = A - \left(B \times \lfloor A/B \rfloor\right)$$
+  - *Example (`77 mod 26`):* $\lfloor 77/26 \rfloor = 2 \Rightarrow 77 - (26 \times 2) = \mathbf{25}$.
+  - *Example (`345 mod 26`):* $\lfloor 345/26 \rfloor = 13 \Rightarrow 345 - (26 \times 13) = \mathbf{7}$.
 
 ---
 
@@ -79,6 +83,18 @@ All intermediate and final values below were independently verified in Python.
   - `gcd(26, 7) = 1`: $26 = 3(7)+5 \to 7 = 1(5)+2 \to 5 = 2(2)+1 \to t_1 = -11 \equiv \mathbf{15} \pmod{26}$ ($7 \times 15 = 105 = 4\times 26 + 1 \checkmark$).
   - `gcd(26, 11) = 1`: $t_1 = -7 \equiv \mathbf{19} \pmod{26}$ ($11 \times 19 = 209 = 8\times 26 + 1 \checkmark$).
 
+### Notes 2.6 — `M1 FINAL.pdf` 7-Column Multiplicative Inverse Method (`Slides 40–51`: `3⁻¹ mod 5`)
+When a question asks ONLY for the multiplicative inverse $B^{-1} \bmod A$ (`A > B`), your `M1 FINAL.pdf` classroom notes use the compact **7-column table** (`Q | A | B | R | T1 | T2 | T`, init `T₁ = 0, T₂ = 1`, formula `T = T₁ − T₂ × Q`, stop when `B = 0` → final **`T₁`** is the inverse; add `A` if negative):
+
+| Iter | `Q` | `A` | `B` | `R` | `T1` | `T2` | `T` |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 | 5 | 3 | 2 | 0 | 1 | -1 |
+| 2 | 1 | 3 | 2 | 1 | 1 | -1 | 2 |
+| 3 | 2 | 2 | 1 | 0 | -1 | 2 | -5 |
+| 4 | — | 1 | **0** | — | **2** | -5 | — |
+
+- **Answer:** $T_1 = \mathbf{2}$ ($3 \times 2 = 6 \equiv 1 \pmod 5 \checkmark$). *(Slide Erratum Note: `M1 FINAL.pdf` Slide 51 accidentally prints `T2 = 2`; Slides 41 & 49 correctly define final **`T1`** as the inverse!)* Also verified from Slide 33–35: $\gcd(48, 18) = \gcd(18, 12) = \gcd(12, 6) = \gcd(6, 0) = \mathbf{6}$.
+
 ---
 
 ## 3. Traditional Substitution Ciphers (`A=0, B=1, ..., Z=25`)
@@ -140,5 +156,22 @@ All intermediate and final values below were independently verified in Python.
   - Verified $C = P \cdot K \bmod 26 = \begin{pmatrix} 14&7&10&13\\ 8&7&6&7\\ 5&8&18&18 \end{pmatrix} \rightarrow \mathbf{OHKN\;IHGH\;FISS}$.
   - *Notes Print Erratum Warning:* `Hill.pdf` p. 4 (Forouzan Fig 3.16) misprints `11` instead of **`7`** at `C[1][3]` and `11` instead of **`5`** at `C[2][0]`. Using verified $K^{-1} = \begin{pmatrix} 2&15&22&3\\ 15&0&19&3\\ 9&9&3&11\\ 17&0&4&7 \end{pmatrix}$ ($\det(K) = -1973 \equiv 3 \bmod 26, \; 3^{-1}=9$), $C \cdot K^{-1} \bmod 26 = P$ exactly $\checkmark$.
 
-### 3.5 Vigenère Cipher (`Jan 2021 Q2b` Example)
-- $C_i = (P_i + K_i) \bmod 26$: Plaintext `HELLO` (`7,4,11,11,14`) + Key `KEYKE` (`10,4,24,10,4`) = `17, 8, 9, 21, 18` → **`RIJVS`**.
+### 3.5 Vigenère, Autokey, Affine, One-Time Pad, Rotor & Enigma (`M1 FINAL.pdf` Notes + `Jan 2021 Q2b`)
+- **Vigenère (`Jan 2021 Q2b` & `Slides 362–379`):** $C_i = (P_i + K_i) \bmod 26$: Plaintext `HELLO` (`7,4,11,11,14`) + Key `KEYKE` (`10,4,24,10,4`) = `17, 8, 9, 21, 18` → **`RIJVS`**. *(Also note `Slides 79–96`: Caesar `"hello"` `k=3` → `KHOOR`; Shift `"NAME"` `k=2` → `PCOG`.)*
+- **Affine Cipher (`Slides 130–138`):** Combines multiplicative $k_1$ and additive $k_2$:
+  - **Formulas:** $C = (P \cdot k_1 + k_2) \bmod 26$, $\quad P = ((C - k_2) \cdot k_1^{-1}) \bmod 26$ ($\gcd(k_1, 26)=1$).
+  - **Example (`"HELLO"`, `k1 = 7, k2 = 2`):** `H(7)→(49+2)≡25(Z)`, `E(4)→30≡4(E)`, `L(11)→79≡1(B)`, `L→B`, `O(14)→100≡22(W)` → **`ZEBBW`**.
+  - **Decrypt (`k1⁻¹ = 15`):** `Z(25):(23×15)=345≡7(H)`, `E(4):2×15=30≡4(E)`, `B(1):(-1×15)≡11(L)`, `W(22):20×15=300≡14(O)` → **`HELLO`** $\checkmark$.
+  - *(Slide Erratum Note: `M1 FINAL.pdf` Slide 122 misprints `C=(p+k) mod 26` on a Multiplicative slide; the true formula on Slide 119 & 124 is `C = (P × K) mod 26`.)*
+- **Autokey Cipher (`Slides 142–145`):** Key starts with $k_0$, then appends plaintext letters ($K = k_0 \Vert P_{0..n-2}$).
+  - **Example (`"WORLD"`, initial key `D = 3`):** Full Key = `D W O R L` (`3,22,14,17,11`); $P+K \bmod 26$ (`22+3=25(Z), 14+22=36≡10(K), 17+14=31≡5(F), 11+17=28≡2(C), 3+11=14(O)`) → **`ZKFCO`** $\checkmark$.
+- **Additional `M1 FINAL.pdf` Playfair Examples (`Slides 163–198`):**
+  - `"committee"` pair-splitting rule: `co | mm` → `co | mx | mi | tx | te | ex` (`add X` inside `mm` and `tt`, plus trailing `X`).
+  - `"attack"` (`MONARCHY`, digraphs `at | ta | ck`) → **`RSSRDE`** $\checkmark$; `"mosque"` → **`ONTSML`** $\checkmark$; `"HELLO"` (`APLE`, `he|lx|lo`) → **`GBFLBM`** $\checkmark$.
+- **Classroom Column-Vector Hill Examples (`M1 FINAL.pdf` Slides 199–361, $C = K \cdot P \bmod 26$):**
+  - **`2×2` Example (`"attack"`, `K = [[2,3],[3,6]]`):** Split `AT(0,19), TA(19,0), CK(2,10)` → $C_1=[5,10]=FK$, $C_2=[12,5]=MF$, $C_3=[8,14]=IO$ → **`FKMFIO`**; $\det(K) = 12-9 = \mathbf{3}, \; D^{-1} = \mathbf{9}$ ($3\times 9 \equiv 1$), $\mathrm{adj}(K) = \begin{pmatrix}6&-3\\-3&2\end{pmatrix} \equiv \begin{pmatrix}6&23\\23&2\end{pmatrix} \Rightarrow K^{-1} = \begin{pmatrix}2&25\\25&18\end{pmatrix}$ → decrypts **`FKMFIO`** back to **`ATTACK`** $\checkmark$.
+  - **`3×3` Example (`"safe messages"`, key `"ciphering"`):** $K = \begin{pmatrix}2&8&15\\7&4&17\\8&13&6\end{pmatrix}$; vectors `SAF, EME, SSA, GES` → **`HDSIOEYQOCAA`**; $\det(K) = \mathbf{1243} \equiv \mathbf{21} \pmod{26}, \; D^{-1} = \mathbf{5}$ ($21\times 5 = 105 \equiv 1$), $K^{-1} = 5\cdot\begin{pmatrix}-197&147&76\\94&-108&71\\59&38&-48\end{pmatrix}\bmod 26 = \begin{pmatrix}3&7&16\\2&6&17\\9&8&20\end{pmatrix}$ → decrypts back to **`SAFEMESSAGES`** $\checkmark$.
+- **One-Time Pad (`Slides 380–384`):** Random key of same length as plaintext, used only once ($C=(P+K)\bmod 26$): `"ABC"` + key `"DFA"` (`0+3=3(D), 1+5=6(G), 2+0=2(C)`) → **`DGC`** $\checkmark$.
+- **Rotor & Enigma Ciphers (`Slides 385–391`):**
+  - **Rotor:** Stepwise wheel rotation alters substitution per letter (`"ABC"` under `A→D,B→G,C→J` successive rotor states → **`DGJ`**).
+  - **Enigma (`8` components):** Keyboard → Plugboard → Fast Rotor → Middle Rotor → Slow Rotor → Reflector → Rotors (return) → Plugboard → Lampboard; rotor steps per keypress (`"CAT" → "FKP"`).
